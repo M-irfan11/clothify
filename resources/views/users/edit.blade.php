@@ -1,29 +1,66 @@
 @extends('layout.master')
+
+@section('head')
+    <style>
+        .user-form-page { --user-purple: #7041a5; --user-purple-soft: #f0e9f8; --user-ink: #242136; --user-muted: #747187; background: #f8f7fb; min-height: calc(100vh - 1rem); }
+        .user-form-page .user-form-topbar, .user-form-page .user-form-card, .user-form-page .user-help-card { background: #fff; border: 1px solid #e9e6ef; border-radius: 16px; box-shadow: 0 8px 24px rgba(42, 29, 65, .04); }
+        .user-form-page .user-form-topbar { padding: 24px 28px; }
+        .user-form-page .user-eyebrow { color: var(--user-purple); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .user-form-page h1, .user-form-page h5 { color: var(--user-ink); }
+        .user-form-page h1 { font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-weight: 700; letter-spacing: -.03em; }
+        .user-form-page .user-meta { color: var(--user-muted); font-size: 13px; }
+        .user-form-page .user-form-card { padding: 28px; }
+        .user-form-page .user-section-title { align-items: center; display: flex; gap: 12px; }
+        .user-form-page .user-section-number { align-items: center; background: var(--user-purple-soft); border-radius: 10px; color: var(--user-purple); display: flex; font-size: 13px; font-weight: 700; height: 34px; justify-content: center; width: 34px; }
+        .user-form-page .form-label { color: #393349; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+        .user-form-page .form-control, .user-form-page .form-select { border: 1px solid #e2dee9; border-radius: 9px; color: #3d384b; min-height: 45px; }
+        .user-form-page .form-control:focus, .user-form-page .form-select:focus { border-color: var(--user-purple); box-shadow: 0 0 0 .2rem rgba(112, 65, 165, .12); }
+        .user-form-page .field-hint { color: var(--user-muted); font-size: 11px; margin-top: 7px; }
+        .user-form-page .user-primary { background: var(--user-purple); border: 0; color: #fff; box-shadow: 0 5px 12px rgba(112, 65, 165, .2); }
+        .user-form-page .user-primary:hover { background: #5d318f; color: #fff; }
+        .user-form-page .user-help-card { padding: 22px; }
+        .user-form-page .user-help-icon { align-items: center; background: var(--user-purple-soft); border-radius: 10px; color: var(--user-purple); display: flex; height: 36px; justify-content: center; width: 36px; }
+        @media (max-width: 767.98px) { .user-form-page .user-form-topbar, .user-form-page .user-form-card { padding: 20px; } }
+    </style>
+@endsection
+
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12">
-                <div class="card my-4">
-                    <div class="card-header bg-white px-4 py-3">
-                        <h6 class="mb-0 text-capitalize">Edit User</h6>
-                    </div>
-                    <div class="card-body p-6">
-                        <form action="{{ route('users.update', $user->id) }}" method="POST">
-                            @csrf
-                            @method('PUT')
-                            <div class="form-group">
-                                <label for="name" class="form-label">Name</label>
-                                <input type="text" class="form-control" id="name" name="name" value="{{ $user->name }}" required>
+    <div class="user-form-page container-fluid px-3 px-lg-4 py-4">
+        @if (session('success'))
+            <div class="alert alert-success text-white" role="alert">{{ session('success') }}</div>
+        @endif
+        <div class="user-form-topbar mb-4">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+                <div><div class="user-eyebrow mb-2">Access management / Edit user</div><h1 class="mb-2">Edit user</h1><p class="user-meta mb-0">Update the account details for user #{{ $user->id }}.</p></div>
+                <a href="{{ route('users.show', $user->id) }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">visibility</span>View user</a>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-xl-8">
+                <div class="user-form-card">
+                    <div class="user-section-title mb-4"><span class="user-section-number">01</span><div><h5 class="mb-1">Account details</h5><p class="user-meta mb-0">Keep the name and email information up to date.</p></div></div>
+                    <form action="{{ route('users.update', $user->id) }}" method="POST">
+                        @csrf
+                        @method('PUT')
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+                                <input id="name" name="name" type="text" value="{{ old('name', $user->name) }}" class="form-control @error('name') is-invalid @enderror" required>
+                                <div class="field-hint">The full name shown across the workspace.</div>
+                                @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
-                            <div class="form-group">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" id="email" name="email" value="{{ $user->email }}" required>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input id="email" name="email" type="email" value="{{ old('email', $user->email) }}" class="form-control @error('email') is-invalid @enderror" required>
+                                <div class="field-hint">Used to sign in. Each email can be used only once.</div>
+                                @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
-                            <button type="submit" class="btn btn-action-edit">Update User</button>
-                        </form>
-                    </div>
+                        </div>
+                        <div class="border-top mt-4 pt-4 d-flex flex-wrap gap-2"><button type="submit" class="btn user-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">save</span>Update user</button><a href="{{ route('users.index') }}" class="btn btn-outline-secondary mb-0">Cancel</a></div>
+                    </form>
                 </div>
             </div>
+            <div class="col-xl-4"><div class="user-help-card"><div class="d-flex gap-3 align-items-start"><div class="user-help-icon"><span class="material-symbols-rounded">info</span></div><div><h5 class="mb-2">Editing this user</h5><p class="user-meta mb-0">Changing the email address changes how this user signs in. Review the details before saving.</p></div></div></div></div>
         </div>
     </div>
 @endsection
