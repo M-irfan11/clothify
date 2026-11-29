@@ -62,7 +62,7 @@
                                 <select id="customer_id" name="customer_id" class="form-select @error('customer_id') is-invalid @enderror" required>
                                     <option value="">Select customer</option>
                                     @foreach ($customers as $customer)
-                                        <option value="{{ $customer->id }}" @selected((int) old('customer_id') === (int) $customer->id)>{{ $customer->name ?? $customer->company_name ?? '#'.$customer->id }}</option>
+                                        <option value="{{ $customer->id }}" @selected((int) old('customer_id') === (int) $customer->id)>{{ $customer->customer_name ?? $customer->company_name ?? '#'.$customer->id }}</option>
                                     @endforeach
                                 </select>
                                 @error('customer_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
@@ -72,7 +72,7 @@
                                 <select id="warehouse_id" name="warehouse_id" class="form-select @error('warehouse_id') is-invalid @enderror" required>
                                     <option value="">Select warehouse</option>
                                     @foreach ($warehouses as $warehouse)
-                                        <option value="{{ $warehouse->id }}" @selected((int) old('warehouse_id') === (int) $warehouse->id)>{{ $warehouse->name ?? '#'.$warehouse->id }}</option>
+                                        <option value="{{ $warehouse->id }}" @selected((int) old('warehouse_id') === (int) $warehouse->id)>{{ $warehouse->warehouse_name ?? '#'.$warehouse->id }}</option>
                                     @endforeach
                                 </select>
                                 <div class="field-hint">Finished goods will be sourced from this warehouse.</div>
