@@ -11,6 +11,16 @@ use Illuminate\View\View;
 
 class SaleOrderItemController extends Controller
 {
+    public function all(): View
+    {
+        $items = SaleOrderItem::query()
+            ->with(['salesOrder', 'productVariant'])
+            ->latest()
+            ->paginate(15);
+
+        return view('sale_order_item.all', compact('items'));
+    }
+
     public function index(SalesOrder $salesOrder): View
     {
         $items = $salesOrder->items()

@@ -15,6 +15,8 @@ use App\Http\Controllers\PurchaseOrderItemController;
 use App\Http\Controllers\QualityInspectionController;
 use App\Http\Controllers\SaleOrderController;
 use App\Http\Controllers\SaleOrderItemController;
+use App\Http\Controllers\ShipmentController;
+use App\Http\Controllers\ShipmentItemController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
@@ -41,6 +43,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('sales', SaleOrderController::class)
         ->parameters(['sales' => 'saleOrder'])
         ->names('sales_orders');
+    Route::get('sales_order_items', [SaleOrderItemController::class, 'all'])
+        ->name('sales_order_items.index');
     Route::resource('sales_orders.items', SaleOrderItemController::class)
         ->scoped()
         ->names('sales_orders.items');
@@ -59,6 +63,14 @@ Route::middleware('auth')->group(function () {
         ->names('inventory_stocks');
 
     Route::resource('stock_movements', StockMovementController::class);
+    Route::redirect('shipment', 'shipments')->name('shipment.legacy');
+    Route::resource('shipments', ShipmentController::class);
+    Route::get('shipment_items', [ShipmentItemController::class, 'all'])
+        ->name('shipment_items.index');
+
+    Route::resource('shipments.items', ShipmentItemController::class)
+        ->parameters(['items' => 'item']);
+
     Route::resource('purchase_orders', PurchaseOrderController::class);
     Route::resource('purchase_order_items', PurchaseOrderItemController::class);
     Route::resource('production-orders', ProductionOrderController::class);

@@ -50,9 +50,9 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('sales_orders.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('sales_orders.index') }}">
-              <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('sales_orders.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">list_alt</i>
-              <span class="nav-link-text ms-1 {{ request()->routeIs('sales_orders.*') ? '!text-white' : 'group-hover:!text-white' }}">Sales Order Items</span>
+          <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('sales_order_items.*', 'sales_orders.items.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('sales_order_items.index') }}">
+              <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('sales_order_items.*', 'sales_orders.items.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">list_alt</i>
+              <span class="nav-link-text ms-1 {{ request()->routeIs('sales_order_items.*', 'sales_orders.items.*') ? '!text-white' : 'group-hover:!text-white' }}">Sales Order Items</span>
           </a>
       </li>
 
@@ -209,6 +209,19 @@
             <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('quality_inspections.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('quality_inspections.index') }}">
                 <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('quality_inspections.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">fact_check</i>
                 <span class="nav-link-text ms-1 {{ request()->routeIs('quality_inspections.*') ? '!text-white' : 'group-hover:!text-white' }}">Quality Inspections</span>
+            </a>
+        </li>
+
+            <li class="nav-item">
+              <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('shipments.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('shipments.index') }}">
+                  <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('shipments.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">local_shipping</i>
+                  <span class="nav-link-text ms-1 {{ request()->routeIs('shipments.*') ? '!text-white' : 'group-hover:!text-white' }}">Shipments</span>
+              </a>
+          </li>
+          <li class="nav-item">
+        <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('shipment_items.*', 'shipments.items.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('shipment_items.index') }}">
+            <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('shipment_items.*', 'shipments.items.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">inventory_2</i>
+            <span class="nav-link-text ms-1 {{ request()->routeIs('shipment_items.*', 'shipments.items.*') ? '!text-white' : 'group-hover:!text-white' }}">Shipment Items</span>
             </a>
         </li>
 
