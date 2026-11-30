@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SaleOrderItem;
 use App\Models\Shipment;
 use App\Models\ShipmentItem;
 use Illuminate\Contracts\View\View;
@@ -26,7 +27,9 @@ class ShipmentItemController extends Controller
         if ($request->filled('shipment_id')) {
             $shipment = Shipment::findOrFail($request->integer('shipment_id'));
 
-            return redirect()->route('shipments.items.create', $shipment);
+            return redirect()->route('shipments.items.create', [
+                'shipment' => $shipment->getRouteKey(),
+            ]);
         }
 
         $shipments = Shipment::with('salesOrder')->latest()->get();
@@ -67,11 +70,16 @@ class ShipmentItemController extends Controller
                 // একই shipment-এ একই sales_order_item দুইবার নয়
                 Rule::unique('shipment_items')->where('shipment_id', $shipment->id),
             ],
-            'product_variant_id' => ['required', 'exists:product_variants,id'],
             'shipped_qty' => ['required', 'integer', 'min:1'],
         ]);
 
+        $salesOrderItem = SaleOrderItem::query()
+            ->whereKey($data['sales_order_item_id'])
+            ->where('sales_order_id', $shipment->sales_order_id)
+            ->firstOrFail();
+
         $data['shipment_id'] = $shipment->id;
+        $data['product_variant_id'] = $salesOrderItem->product_variant_id;
 
         DB::transaction(function () use ($data) {
             ShipmentItem::create($data);
@@ -110,10 +118,15 @@ class ShipmentItemController extends Controller
                     ->where('shipment_id', $shipment->id)
                     ->ignore($item->id),
             ],
-            'product_variant_id' => ['required', 'exists:product_variants,id'],
             'shipped_qty' => ['required', 'integer', 'min:1'],
         ]);
 
+        $salesOrderItem = SaleOrderItem::query()
+            ->whereKey($data['sales_order_item_id'])
+            ->where('sales_order_id', $shipment->sales_order_id)
+            ->firstOrFail();
+
+        $data['product_variant_id'] = $salesOrderItem->product_variant_id;
         $item->update($data);
 
         return redirect()
