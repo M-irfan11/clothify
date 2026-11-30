@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\SalesOrderItem;
 use App\Models\Shipment;
 use App\Models\ShipmentItem;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -14,11 +14,24 @@ class ShipmentItemController extends Controller
 {
     public function all(): View
     {
-        $items = ShipmentItem::with(['shipment', 'salesOrderItem', 'productVariant'])
+        $items = ShipmentItem::with(['shipment', 'salesOrderItem.salesOrder', 'productVariant'])
             ->latest()
             ->paginate(15);
 
         return view('shipment_item.index', ['shipment' => null, 'items' => $items]);
+    }
+
+    public function selectShipment(Request $request): View|RedirectResponse
+    {
+        if ($request->filled('shipment_id')) {
+            $shipment = Shipment::findOrFail($request->integer('shipment_id'));
+
+            return redirect()->route('shipments.items.create', $shipment);
+        }
+
+        $shipments = Shipment::with('salesOrder')->latest()->get();
+
+        return view('shipment_item.select', compact('shipments'));
     }
 
     /**
@@ -27,7 +40,7 @@ class ShipmentItemController extends Controller
     public function index(Shipment $shipment)
     {
         $items = $shipment->items()
-            ->with(['salesOrderItem', 'productVariant'])
+            ->with(['salesOrderItem.salesOrder', 'productVariant'])
             ->latest()
             ->paginate(15);
 
@@ -36,7 +49,11 @@ class ShipmentItemController extends Controller
 
     public function create(Shipment $shipment)
     {
-        $salesOrderItems = SalesOrderItem::with('productVariant')->get();
+        $shipment->load('salesOrder');
+        $salesOrderItems = $shipment->salesOrder
+            ->items()
+            ->with('productVariant')
+            ->get();
 
         return view('shipment_item.create', compact('shipment', 'salesOrderItems'));
     }
@@ -46,7 +63,7 @@ class ShipmentItemController extends Controller
         $data = $request->validate([
             'sales_order_item_id' => [
                 'required',
-                'exists:sales_order_items,id',
+                Rule::exists('sale_order_items', 'id')->where('sales_order_id', $shipment->sales_order_id),
                 // একই shipment-এ একই sales_order_item দুইবার নয়
                 Rule::unique('shipment_items')->where('shipment_id', $shipment->id),
             ],
@@ -61,7 +78,7 @@ class ShipmentItemController extends Controller
         });
 
         return redirect()
-            ->route('shipments.show', $shipment)
+            ->route('shipments.items.index', $shipment)
             ->with('success', 'Shipment item added successfully.');
     }
 
@@ -74,7 +91,11 @@ class ShipmentItemController extends Controller
 
     public function edit(Shipment $shipment, ShipmentItem $item)
     {
-        $salesOrderItems = SalesOrderItem::with('productVariant')->get();
+        $shipment->load('salesOrder');
+        $salesOrderItems = $shipment->salesOrder
+            ->items()
+            ->with('productVariant')
+            ->get();
 
         return view('shipment_item.edit', compact('shipment', 'item', 'salesOrderItems'));
     }
@@ -84,7 +105,7 @@ class ShipmentItemController extends Controller
         $data = $request->validate([
             'sales_order_item_id' => [
                 'required',
-                'exists:sales_order_items,id',
+                Rule::exists('sale_order_items', 'id')->where('sales_order_id', $shipment->sales_order_id),
                 Rule::unique('shipment_items')
                     ->where('shipment_id', $shipment->id)
                     ->ignore($item->id),
@@ -96,7 +117,7 @@ class ShipmentItemController extends Controller
         $item->update($data);
 
         return redirect()
-            ->route('shipments.show', $shipment)
+            ->route('shipments.items.index', $shipment)
             ->with('success', 'Shipment item updated successfully.');
     }
 
@@ -105,7 +126,7 @@ class ShipmentItemController extends Controller
         $item->delete();
 
         return redirect()
-            ->route('shipments.show', $shipment)
+            ->route('shipments.items.index', $shipment)
             ->with('success', 'Shipment item deleted successfully.');
     }
 }

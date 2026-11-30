@@ -50,7 +50,7 @@
                     <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">Warehouse Library</h1><span class="wh-status">Active workspace</span></div>
                     <p class="wh-meta mb-0 mt-2">Manage warehouse locations, types and contact details.</p>
                 </div>
-                <a href="{{ route('warehouses.create') }}" class="btn wh-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add warehouse</a>
+                <a href="{{ route('warehouses.create') }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add warehouse</a>
             </div>
         </div>
 

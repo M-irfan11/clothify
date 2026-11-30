@@ -103,10 +103,10 @@
                                 @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
-                                <label for="buyer_referance" class="form-label">Buyer reference <span class="text-danger">*</span></label>
-                                <input id="buyer_referance" name="buyer_referance" type="text" maxlength="100" value="{{ old('buyer_referance') }}" class="form-control @error('buyer_referance') is-invalid @enderror" required>
+                                <label for="buyer_reference" class="form-label">Buyer reference <span class="text-danger">*</span></label>
+                                <input id="buyer_reference" name="buyer_reference" type="text" maxlength="100" value="{{ old('buyer_reference') }}" class="form-control @error('buyer_reference') is-invalid @enderror" required>
                                 <div class="field-hint">The reference the buyer uses on their orders.</div>
-                                @error('buyer_referance') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                @error('buyer_reference') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
 

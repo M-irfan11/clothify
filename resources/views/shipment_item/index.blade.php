@@ -59,6 +59,8 @@
                     @if ($shipment)
                         <a href="{{ route('shipments.show', $shipment) }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to shipment</a>
                         <a href="{{ route('shipments.items.create', $shipment) }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add item</a>
+                    @else
+                        <a href="{{ route('shipment_items.create') }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add shipment item</a>
                     @endif
                 </div>
             </div>

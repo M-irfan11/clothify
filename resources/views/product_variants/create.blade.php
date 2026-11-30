@@ -119,7 +119,7 @@
                             </div>
                         </div>
 
-                        <div class="border-top mt-4 pt-4 d-flex flex-wrap gap-2"><button type="submit" class="btn pv-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">check</span>Save variant</button><a href="{{ route('product_variants.index') }}" class="btn btn-outline-secondary mb-0">Cancel</a></div>
+                        <div class="border-top mt-4 pt-4 d-flex flex-wrap gap-2"><button type="submit" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">check</span>Save variant</button><a href="{{ route('product_variants.index') }}" class="btn btn-outline-secondary mb-0">Cancel</a></div>
                     </form>
                 </div>
             </div>

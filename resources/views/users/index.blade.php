@@ -48,7 +48,7 @@
                     <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">User Library</h1><span class="user-status">Active workspace</span></div>
                     <p class="user-meta mb-0 mt-2">Manage user accounts, email addresses and access for your workspace.</p>
                 </div>
-                <a href="{{ route('users.create') }}" class="btn user-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add user</a>
+                <a href="{{ route('users.create') }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add user</a>
             </div>
         </div>
 

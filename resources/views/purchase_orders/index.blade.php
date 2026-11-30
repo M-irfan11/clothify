@@ -65,7 +65,7 @@
                     <h1 class="mb-0">Purchase Orders</h1>
                     <p class="po-meta mb-0 mt-2">Manage raw material purchase orders, receiving progress and supplier payments in one place.</p>
                 </div>
-                <a href="{{ route('purchase_orders.create') }}" class="btn po-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>New purchase order</a>
+                <a href="{{ route('purchase_orders.create') }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>New purchase order</a>
             </div>
         </div>
 

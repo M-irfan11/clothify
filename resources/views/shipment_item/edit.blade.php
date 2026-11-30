@@ -41,7 +41,7 @@
                     <h1 class="mb-2">Edit shipment item</h1>
                     <p class="so-meta mb-0">Update the quantity or the linked sales order item. (Shipment {{ $shipLabel }})</p>
                 </div>
-                <a href="{{ route('shipments.show', $shipment) }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to shipment</a>
+                <a href="{{ route('shipments.items.index', $shipment) }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to shipment items</a>
             </div>
         </div>
 
@@ -61,7 +61,7 @@
                                         <option value="{{ $soi->id }}" data-variant="{{ $soi->product_variant_id }}" @selected((int) old('sales_order_item_id', $item->sales_order_item_id) === (int) $soi->id)>{{ $soi->salesOrder->order_no ?? 'Order' }} — {{ $soi->productVariant->sku ?? $soi->productVariant->name ?? 'Variant #' . $soi->product_variant_id }}</option>
                                     @endforeach
                                 </select>
-                                <div class="field-hint">The same order item cannot be added twice to one shipment.</div>
+                                <div class="field-hint">Only items from this shipment's sales order are shown.</div>
                                 @error('sales_order_item_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
@@ -78,7 +78,7 @@
                             </div>
                         </div>
 
-                        <div class="border-top mt-4 pt-4 d-flex flex-wrap gap-2"><button type="submit" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">save</span>Save changes</button><a href="{{ route('shipments.show', $shipment) }}" class="btn btn-outline-secondary mb-0">Cancel</a></div>
+                        <div class="border-top mt-4 pt-4 d-flex flex-wrap gap-2"><button type="submit" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">save</span>Save changes</button><a href="{{ route('shipments.items.index', $shipment) }}" class="btn btn-outline-secondary mb-0">Cancel</a></div>
                     </form>
                 </div>
             </div>

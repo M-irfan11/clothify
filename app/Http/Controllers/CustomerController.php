@@ -72,7 +72,7 @@ class CustomerController extends Controller
     public function edit(Customer $customer)
     {
         //
-        return view(customers.edit, [
+        return view('customers.edit', [
             'customer' => $customer,
             'types' => Customer::TYPES,
         ]);
@@ -84,7 +84,7 @@ class CustomerController extends Controller
     public function update(Request $request, Customer $customer)
     {
         //
-        $customer->update($this->validated(request, $customer));
+        $customer->update($this->validated($request, $customer));
 
         return redirect()->route('customers.index')
             ->with('success', 'Customer updated Successfully');

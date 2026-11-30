@@ -50,7 +50,7 @@
                     <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">Customer Directory</h1><span class="cust-status-pill">Active workspace</span></div>
                     <p class="cust-meta mb-0 mt-2">Manage customer contacts, buyer references and credit details in one place.</p>
                 </div>
-                <a href="{{ route('customers.create') }}" class="btn cust-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add customer</a>
+                <a href="{{ route('customers.create') }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add customer</a>
             </div>
         </div>
 

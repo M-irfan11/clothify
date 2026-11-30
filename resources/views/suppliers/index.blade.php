@@ -50,7 +50,7 @@
                     <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">Supplier Library</h1><span class="sup-status">Active workspace</span></div>
                     <p class="sup-meta mb-0 mt-2">Manage supplier contacts, payment terms and lead times in one place.</p>
                 </div>
-                <a href="{{ route('suppliers.create') }}" class="btn sup-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add supplier</a>
+                <a href="{{ route('suppliers.create') }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add supplier</a>
             </div>
         </div>
 

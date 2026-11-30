@@ -53,7 +53,7 @@
                     <h1 class="mb-0">Product Variants</h1>
                     <p class="pv-meta mb-0 mt-2">Manage sizes, colors, pricing and reorder levels for every product variant.</p>
                 </div>
-                <a href="{{ route('product_variants.create') }}" class="btn pv-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add variant</a>
+                <a href="{{ route('product_variants.create') }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add variant</a>
             </div>
         </div>
 

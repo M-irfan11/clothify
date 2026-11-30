@@ -52,7 +52,7 @@
                     <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">{{ $shipment->shipment_no }}</h1><span class="so-badge sh-status-{{ $shipment->status }}">{{ ucfirst(str_replace('_', ' ', $shipment->status)) }}</span></div>
                     <p class="so-meta mb-0 mt-2">Review the carrier, dates and delivery progress of this shipment.</p>
                 </div>
-                <div class="d-flex flex-wrap gap-2"><a href="{{ route('shipments.index') }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to shipments</a><a href="{{ route('shipments.edit', $shipment) }}" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Edit shipment</a></div>
+                <div class="d-flex flex-wrap gap-2"><a href="{{ route('shipments.index') }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to shipments</a><a href="{{ route('shipments.items.index', $shipment) }}" class="btn btn-outline-secondary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">inventory_2</span>Shipment items</a><a href="{{ route('shipments.edit', $shipment) }}" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Edit shipment</a></div>
             </div>
         </div>
 

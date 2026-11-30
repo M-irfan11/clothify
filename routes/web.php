@@ -71,6 +71,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('shipments', ShipmentController::class);
     Route::get('shipment_items', [ShipmentItemController::class, 'all'])
         ->name('shipment_items.index');
+    Route::get('shipment_items/create', [ShipmentItemController::class, 'selectShipment'])
+        ->name('shipment_items.create');
 
     Route::resource('shipments.items', ShipmentItemController::class)
         ->parameters(['items' => 'item']);

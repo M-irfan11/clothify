@@ -30,7 +30,7 @@ class ShipmentItem extends Model
 
     public function salesOrderItem(): BelongsTo
     {
-        return $this->belongsTo(SalesOrderItem::class, 'sales_order_item_id');
+        return $this->belongsTo(SaleOrderItem::class, 'sales_order_item_id');
     }
 
     public function productVariant(): BelongsTo

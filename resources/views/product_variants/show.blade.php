@@ -44,7 +44,7 @@
                     <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">{{ $product_variant->sku }}</h1><span class="pv-badge pv-status-{{ $product_variant->status }}">{{ ucfirst($product_variant->status) }}</span></div>
                     <p class="pv-meta mb-0 mt-2">Review the variant, pricing and stock settings.</p>
                 </div>
-                <div class="d-flex flex-wrap gap-2"><a href="{{ route('product_variants.index') }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to variants</a><a href="{{ route('product_variants.edit', $product_variant) }}" class="btn pv-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Edit variant</a></div>
+                <div class="d-flex flex-wrap gap-2"><a href="{{ route('product_variants.index') }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to variants</a><a href="{{ route('product_variants.edit', $product_variant) }}" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Edit variant</a></div>
             </div>
         </div>
 
