@@ -62,7 +62,7 @@
                                 <select id="customer_type" name="customer_type" class="form-select @error('customer_type') is-invalid @enderror" required>
                                     <option value="">Select type</option>
                                     @foreach (\App\Models\Customer::TYPES as $type)
-                                        <option value="{{ $type }}" @selected(old('customer_type') === $type)>{{ ucfirst($type) }}</option>
+                                        <option value="{{ $type }}">{{ ucfirst($type) }}</option>
                                     @endforeach
                                 </select>
                                 <div class="field-hint">Choose how this customer is classified.</div>

@@ -60,8 +60,8 @@
                             <div class="col-md-6">
                                 <label for="customer_type" class="form-label">Customer type <span class="text-danger">*</span></label>
                                 <select id="customer_type" name="customer_type" class="form-select @error('customer_type') is-invalid @enderror" required>
-                                    @foreach (\App\Models\Customer::TYPES as $value => $label)
-                                        <option value="{{ $value }}" @selected(old('customer_type', $customer->customer_type) === $value)>{{ $label }}</option>
+                                    @foreach (\App\Models\Customer::TYPES as $type)
+                                        <option value="{{ $type }}" @selected(old('customer_type', $customer->customer_type) === $type)>{{ ucfirst($type) }}</option>
                                     @endforeach
                                 </select>
                                 <div class="field-hint">Choose how this customer is classified.</div>
