@@ -22,6 +22,8 @@ class InventoryStock extends Model
         return [
             'quantity'     => 'decimal:3',
             'reserved_qty' => 'decimal:3',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
         ];
     }
 

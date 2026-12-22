@@ -32,7 +32,7 @@
             <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
                 <div>
                     <div class="text-uppercase mb-2" style="color:#7041a5;font-size:11px;font-weight:700;letter-spacing:.12em;">Bill of materials / New recipe</div>
-                    <h1 class="mb-2">Add recipe</h1>
+                    <h1 class="mb-2">Add Item</h1>
                     <p class="recipe-meta mb-0">Add all materials needed to make one product variant.</p>
                 </div>
                 <a href="{{ route('bom_items.index') }}" class="btn btn-outline-dark mb-0">Back to BOM items</a>
@@ -94,7 +94,7 @@
 
                 <button type="button" id="add-material" class="btn btn-light add-material mt-3 mb-0">+ Add material</button>
                 <div class="border-top mt-4 pt-4 d-flex flex-wrap gap-2">
-                    <button type="submit" class="btn recipe-primary text-white mb-0">✓ Create recipe</button>
+                    <button type="submit" class="btn recipe-primary text-white mb-0">✓ Create Item</button>
                     <a href="{{ route('bom_items.index') }}" class="btn btn-outline-secondary mb-0">Cancel</a>
                 </div>
             </form>
