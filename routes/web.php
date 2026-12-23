@@ -21,6 +21,7 @@ use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/home')->middleware('auth');
@@ -90,6 +91,9 @@ Route::middleware('auth')->group(function () {
         ->names('production-orders.materials');
 
     Route::resource('quality_inspections', QualityInspectionController::class);
+    Route::get('/finished-goods', function (): RedirectResponse {
+        return redirect()->away(rtrim(config('services.vue_frontend.url'), '/').'/finished-goods');
+    })->name('finished_goods.index');
 });
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');

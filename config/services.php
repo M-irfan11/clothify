@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'vue_frontend' => [
+        'url' => env('VUE_FRONTEND_URL', 'http://localhost:8081'),
+    ],
+
 ];
