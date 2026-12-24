@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SaleOrderItem extends Model
 {
@@ -35,5 +36,10 @@ class SaleOrderItem extends Model
     public function productVariant(): BelongsTo
     {
         return $this->belongsTo(ProductVariant::class);
+    }
+
+    public function packingCartonItems(): HasMany
+    {
+        return $this->hasMany(PackingCartonItem::class);
     }
 }

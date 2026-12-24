@@ -94,6 +94,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/finished-goods', function (): RedirectResponse {
         return redirect()->away(rtrim(config('services.vue_frontend.url'), '/').'/finished-goods');
     })->name('finished_goods.index');
+    Route::get('/packing-cartons', function (): RedirectResponse {
+        return redirect()->away(rtrim(config('services.vue_frontend.url'), '/').'/packing-cartons');
+    })->name('packing_cartons.index');
+    Route::get('/packing-carton-items', function (): RedirectResponse {
+        return redirect()->away(rtrim(config('services.vue_frontend.url'), '/').'/packing-carton-items');
+    })->name('packing_carton_items.index');
 });
 
 Route::get('/home', [HomeController::class, 'index'])->name('home');
