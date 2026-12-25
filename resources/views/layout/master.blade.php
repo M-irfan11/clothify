@@ -72,6 +72,12 @@
                           Sales Order Items
                       </a>
                   </li>
+                  <li class="nav-item">
+                    <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white" href="{{ rtrim(config('services.vue_frontend.url'), '/') . '/sales-returns' }}">
+                        <i class="material-symbols-rounded opacity-5 group-hover:!opacity-100 group-hover:!text-white">assignment_return</i>
+                        <span class="nav-link-text ms-1 group-hover:!text-white">Sales Returns</span>
+                    </a>
+                </li>
               </ul>
           </div>
         </li>
