@@ -39,4 +39,8 @@ return [
         'url' => env('VUE_FRONTEND_URL', 'http://localhost:8081'),
     ],
 
+    'inquiries' => [
+        'notification_email' => env('INQUIRY_NOTIFICATION_EMAIL', 'email-placeholder@example.invalid'),
+    ],
+
 ];

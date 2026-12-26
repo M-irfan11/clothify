@@ -2,17 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SaveProductRequest;
 use App\Models\Product;
-use Illuminate\Http\Request;
+use App\Models\ProductImage;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Validation\Rule;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
+use RuntimeException;
 
 class ProductsController extends Controller
 {
     public function index(): View
     {
         $products = Product::query()
+            ->withCount('images')
             ->orderByDesc('created_at')
             ->paginate(15);
 
@@ -24,9 +29,15 @@ class ProductsController extends Controller
         return view('products.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(SaveProductRequest $request): RedirectResponse
     {
-        $product = Product::create($request->validate($this->rules()));
+        $validated = $request->validated();
+        $images = $validated['images'] ?? [];
+        unset($validated['images']);
+
+        $validated['slug'] = $this->uniqueSlug($validated['product_name']);
+        $product = Product::create($validated);
+        $this->storeImages($product, $images);
 
         return redirect()
             ->route('products.show', $product)
@@ -35,21 +46,46 @@ class ProductsController extends Controller
 
     public function show(Product $product): View
     {
+        $product->load('images');
+
         return view('products.show', compact('product'));
     }
 
     public function edit(Product $product): View
     {
+        $product->load('images');
+
         return view('products.edit', compact('product'));
     }
 
-    public function update(Request $request, Product $product): RedirectResponse
+    public function update(SaveProductRequest $request, Product $product): RedirectResponse
     {
-        $product->update($request->validate($this->rules($product)));
+        $validated = $request->validated();
+        $images = $validated['images'] ?? [];
+        unset($validated['images']);
+
+        $product->update($validated);
+        $this->storeImages($product, $images);
 
         return redirect()
             ->route('products.show', $product)
             ->with('success', 'Product updated successfully.');
+    }
+
+    public function destroyImage(Product $product, ProductImage $productImage): RedirectResponse
+    {
+        $image = $product->images()->findOrFail($productImage->id);
+        $disk = Storage::disk('public');
+
+        if ($disk->exists($image->image_path) && ! $disk->delete($image->image_path)) {
+            throw new RuntimeException('Could not delete the product image file.');
+        }
+
+        $image->delete();
+
+        return redirect()
+            ->route('products.edit', $product)
+            ->with('success', 'Product image deleted successfully.');
     }
 
     public function destroy(Product $product): RedirectResponse
@@ -61,21 +97,40 @@ class ProductsController extends Controller
             ->with('success', 'Product moved to trash.');
     }
 
-    private function rules(?Product $product = null): array
+    /**
+     * @param  array<int, UploadedFile>  $images
+     */
+    private function storeImages(Product $product, array $images): void
     {
-        $productCodeRule = Rule::unique('products', 'product_code');
+        $sortOrder = (int) $product->images()->max('sort_order');
 
-        if ($product !== null) {
-            $productCodeRule->ignore($product);
+        foreach ($images as $image) {
+            $path = $image->store('product-images', 'public');
+
+            if ($path === false) {
+                throw new RuntimeException('Could not store the product image file.');
+            }
+
+            $product->images()->create([
+                'image_path' => $path,
+                'alt_text' => $product->product_name,
+                'sort_order' => ++$sortOrder,
+            ]);
+        }
+    }
+
+    private function uniqueSlug(string $productName): string
+    {
+        $baseSlug = Str::slug($productName);
+        $baseSlug = $baseSlug !== '' ? $baseSlug : 'product';
+        $slug = $baseSlug;
+        $suffix = 2;
+
+        while (Product::withTrashed()->where('slug', $slug)->exists()) {
+            $slug = $baseSlug.'-'.$suffix;
+            $suffix++;
         }
 
-        return [
-            'product_code' => ['required', 'string', 'max:30', $productCodeRule],
-            'product_name' => ['required', 'string', 'max:150'],
-            'category' => ['required', Rule::in(array_keys(Product::CATEGORIES))],
-            'febric_type' => ['required', Rule::in(array_keys(Product::FEBRIC_TYPES))],
-            'description' => ['nullable', 'string', 'max:255'],
-            'status' => ['required', Rule::in(array_keys(Product::STATUSES))],
-        ];
+        return $slug;
     }
 }

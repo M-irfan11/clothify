@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class ProductTest extends TestCase
@@ -13,13 +14,13 @@ class ProductTest extends TestCase
 
     public function test_authenticated_user_can_complete_product_crud(): void
     {
-        $user = User::factory()->create();
+        $user = $this->productManager();
         $data = $this->productData();
 
         $this->actingAs($user)
             ->get(route('products.create'))
             ->assertOk()
-            ->assertSee('Add Product')
+            ->assertSee('Add product')
             ->assertSee('Tops')
             ->assertSee('Cotton');
 
@@ -40,7 +41,7 @@ class ProductTest extends TestCase
 
         $this->get(route('products.edit', $product))
             ->assertOk()
-            ->assertSee('Edit Product');
+            ->assertSee('Edit Cotton Shirt');
 
         $this->put(route('products.update', $product), [
             ...$data,
@@ -60,7 +61,7 @@ class ProductTest extends TestCase
 
     public function test_product_fields_and_code_are_validated(): void
     {
-        $this->actingAs(User::factory()->create());
+        $this->actingAs($this->productManager());
         $data = $this->productData();
 
         $this->post(route('products.store'), [
@@ -85,6 +86,20 @@ class ProductTest extends TestCase
             'febric_type' => 'cotton',
             'description' => 'Lightweight cotton shirt.',
             'status' => 'active',
+            'is_published' => false,
+            'is_featured' => false,
+            'moq' => 10,
         ];
+    }
+
+    private function productManager(): User
+    {
+        $user = User::factory()->create();
+        $user->assignRole(Role::create([
+            'name' => 'admin',
+            'guard_name' => 'web',
+        ]));
+
+        return $user;
     }
 }

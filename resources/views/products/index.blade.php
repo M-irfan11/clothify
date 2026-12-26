@@ -15,6 +15,8 @@
         .so-page .so-badge { border-radius: 999px; display: inline-block; font-size: 11px; font-weight: 700; padding: 5px 10px; white-space: nowrap; }
         .so-page .so-status-active { background: #d4f1df; color: #146c3c; }
         .so-page .so-status-inactive { background: #fde4e4; color: #b42318; }
+        .so-page .so-status-published { background: #d4f1df; color: #146c3c; }
+        .so-page .so-status-unpublished { background: #f0edf4; color: #625a70; }
         .so-page .so-stat { min-height: 112px; padding: 18px 20px; }
         .so-page .so-stat-icon { align-items: center; background: var(--so-purple-soft); border-radius: 11px; color: var(--so-purple); display: flex; height: 38px; justify-content: center; width: 38px; }
         .so-page .so-label { color: var(--so-muted); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
@@ -51,7 +53,7 @@
                 <div>
                     <div class="so-eyebrow mb-2">Catalog</div>
                     <h1 class="mb-0">Products</h1>
-                    <p class="so-meta mb-0 mt-2">Manage your product catalog, categories and fabric types in one place.</p>
+                    <p class="so-meta mb-0 mt-2">Manage product details, public visibility, images and minimum order quantities.</p>
                 </div>
                 <a href="{{ route('products.create') }}" class="btn so-primary mb-0 px-3"><span class="material-symbols-rounded align-middle me-1" style="font-size: 18px;">add</span>Add product</a>
             </div>
@@ -73,14 +75,16 @@
             <div class="so-card-header"><div><h5 class="mb-1">Product list</h5><p class="so-meta mb-0">{{ $products->total() }} records found</p></div><div class="so-meta">Page {{ $products->currentPage() }} of {{ $products->lastPage() }}</div></div>
             <div class="so-table-wrap">
                 <table class="table so-table align-items-center mb-0">
-                    <thead><tr><th>Product</th><th>Category</th><th>Febric type</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+                    <thead><tr><th>Product</th><th>Category</th><th>Fabric</th><th>Status</th><th>Public listing</th><th>MOQ</th><th class="text-end">Actions</th></tr></thead>
                     <tbody>
                         @forelse ($products as $product)
                             <tr>
-                                <td><a class="so-name d-block" href="{{ route('products.show', $product) }}">{{ $product->product_name }}</a><span class="so-sub">Code: {{ $product->product_code }}</span></td>
+                                <td><a class="so-name d-block" href="{{ route('products.show', $product) }}">{{ $product->product_name }}</a><span class="so-sub">Code: {{ $product->product_code }} · {{ $product->images_count }} images</span></td>
                                 <td>{{ \App\Models\Product::CATEGORIES[$product->category] ?? $product->category }}</td>
                                 <td>{{ \App\Models\Product::FEBRIC_TYPES[$product->febric_type] ?? $product->febric_type }}</td>
                                 <td><span class="so-badge so-status-{{ $product->status }}">{{ ucfirst($product->status) }}</span></td>
+                                <td><span class="so-badge {{ $product->is_published ? 'so-status-published' : 'so-status-unpublished' }}">{{ $product->is_published ? 'Published' : 'Draft' }}{{ $product->is_featured ? ' · Featured' : '' }}</span></td>
+                                <td>{{ number_format($product->moq) }}</td>
                                 <td class="text-end text-nowrap">
                                     <a href="{{ route('products.show', $product) }}" class="so-action me-1" title="View" aria-label="View product"><span class="material-symbols-rounded" style="font-size: 17px;">visibility</span></a>
                                     <a href="{{ route('products.edit', $product) }}" class="so-action me-1" title="Edit" aria-label="Edit product"><span class="material-symbols-rounded" style="font-size: 17px;">edit</span></a>
@@ -88,7 +92,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="so-empty text-center">No products found. Click "Add product" to create your first product.</td></tr>
+                            <tr><td colspan="7" class="so-empty text-center">No products found. Click "Add product" to create your first product.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

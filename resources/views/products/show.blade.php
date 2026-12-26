@@ -38,8 +38,8 @@
             <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
                 <div>
                     <div class="so-eyebrow mb-2">Catalog / Product details</div>
-                    <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">{{ $product->product_name }}</h1><span class="so-badge so-status-{{ $product->status }}">{{ \App\Models\Product::STATUSES[$product->status] ?? ucfirst($product->status) }}</span></div>
-                    <p class="so-meta mb-0 mt-2">Review the product code, classification and description.</p>
+                    <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">{{ $product->product_name }}</h1><span class="so-badge so-status-{{ $product->status }}">{{ \App\Models\Product::STATUSES[$product->status] ?? ucfirst($product->status) }}</span><span class="so-badge {{ $product->is_published ? 'so-status-active' : 'so-status-inactive' }}">{{ $product->is_published ? 'Published' : 'Draft' }}</span></div>
+                    <p class="so-meta mb-0 mt-2">Review product details, public visibility, images and minimum order quantity.</p>
                 </div>
                 <div class="d-flex flex-wrap gap-2"><a href="{{ route('products.index') }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to products</a><a href="{{ route('products.edit', $product) }}" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Edit product</a></div>
             </div>
@@ -55,8 +55,22 @@
                         <div class="col-md-6"><div class="so-field"><div class="so-field-label mb-2">Category</div><div class="so-field-value">{{ \App\Models\Product::CATEGORIES[$product->category] ?? $product->category }}</div></div></div>
                         <div class="col-md-6"><div class="so-field"><div class="so-field-label mb-2">Febric type</div><div class="so-field-value">{{ \App\Models\Product::FEBRIC_TYPES[$product->febric_type] ?? $product->febric_type }}</div></div></div>
                         <div class="col-md-6"><div class="so-field"><div class="so-field-label mb-2">Status</div><div class="so-field-value">{{ \App\Models\Product::STATUSES[$product->status] ?? $product->status }}</div></div></div>
+                        <div class="col-md-6"><div class="so-field"><div class="so-field-label mb-2">Minimum order quantity</div><div class="so-field-value">{{ number_format($product->moq) }}</div></div></div>
+                        <div class="col-md-6"><div class="so-field"><div class="so-field-label mb-2">Featured</div><div class="so-field-value">{{ $product->is_featured ? 'Yes' : 'No' }}</div></div></div>
                         <div class="col-12"><div class="so-field"><div class="so-field-label mb-2">Description</div><div class="so-field-value">{{ $product->description ?: '—' }}</div></div></div>
                     </div>
+                    @if ($product->images->isNotEmpty())
+                        <div class="border-top mt-4 pt-4">
+                            <h5 class="mb-3">Product images</h5>
+                            <div class="row g-3">
+                                @foreach ($product->images as $image)
+                                    <div class="col-sm-6 col-lg-4">
+                                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($image->image_path) }}" alt="{{ $image->alt_text ?: $product->product_name }}" class="img-fluid rounded-3 w-100" loading="lazy" style="height: 180px; object-fit: cover;">
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                     <div class="border-top mt-4 pt-4"><a href="{{ route('products.edit', $product) }}" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Update product</a></div>
                 </div>
             </div>

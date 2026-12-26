@@ -3,10 +3,23 @@
 use App\Http\Controllers\Api\FinishedGoodsReceiptController;
 use App\Http\Controllers\Api\PackingCartonController;
 use App\Http\Controllers\Api\PackingCartonItemController;
+use App\Http\Controllers\Api\PublicInquiryController;
+use App\Http\Controllers\Api\PublicProductController;
+use App\Http\Controllers\Api\PublicWebsiteImageController;
 use App\Http\Controllers\Api\SalesReturnController;
 use App\Http\Middleware\EnsureLocalFinishedGoodsRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::prefix('public')->name('public.')->group(function (): void {
+    Route::get('/website-images', [PublicWebsiteImageController::class, 'index'])->name('website-images.index');
+    Route::get('/products/options', [PublicProductController::class, 'options'])->name('products.options');
+    Route::get('/products', [PublicProductController::class, 'index'])->name('products.index');
+    Route::get('/products/{slug}', [PublicProductController::class, 'show'])->name('products.show');
+    Route::post('/inquiries', [PublicInquiryController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('inquiries.store');
+});
 
 Route::get('/user', function (Request $request) {
     return $request->user();

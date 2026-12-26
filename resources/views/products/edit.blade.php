@@ -44,7 +44,7 @@
         <div class="row g-4">
             <div class="col-xl-8">
                 <div class="so-card">
-                    <form action="{{ route('products.update', $product) }}" method="POST">
+                    <form action="{{ route('products.update', $product) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -102,9 +102,57 @@
                             </div>
                         </div>
 
+                        <div class="border-top mt-4 pt-4"></div>
+                        <div class="so-section-title mb-4"><span class="so-section-icon">03</span><div><h5 class="mb-1">Public catalog</h5><p class="so-meta mb-0">Only active products marked as published appear publicly.</p></div></div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label for="moq" class="form-label">Minimum order quantity <span class="text-danger">*</span></label>
+                                <input id="moq" name="moq" type="number" min="1" max="1000000" value="{{ old('moq', $product->moq) }}" class="form-control @error('moq') is-invalid @enderror" required>
+                                @error('moq') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                            <div class="col-md-6 d-flex flex-column justify-content-center gap-2">
+                                <div>
+                                    <input type="hidden" name="is_published" value="0">
+                                    <input id="is_published" name="is_published" type="checkbox" value="1" class="form-check-input" @checked(old('is_published', $product->is_published))>
+                                    <label for="is_published" class="form-check-label ms-1">Publish on the public website</label>
+                                </div>
+                                <div>
+                                    <input type="hidden" name="is_featured" value="0">
+                                    <input id="is_featured" name="is_featured" type="checkbox" value="1" class="form-check-input" @checked(old('is_featured', $product->is_featured))>
+                                    <label for="is_featured" class="form-check-label ms-1">Feature in the catalog</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="images" class="form-label">Add product images</label>
+                                <input id="images" name="images[]" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
+                                <div class="field-hint">Upload up to 8 JPEG, PNG or WebP images, maximum 5 MB each.</div>
+                                @error('images') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                @error('images.*') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                        </div>
+
                         <div class="border-top mt-4 pt-4 d-flex flex-wrap gap-2"><button type="submit" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">save</span>Save changes</button><a href="{{ route('products.show', $product) }}" class="btn btn-outline-secondary mb-0">Cancel</a></div>
                     </form>
                 </div>
+                @if ($product->images->isNotEmpty())
+                    <div class="so-card mt-4">
+                        <div class="so-section-title mb-4"><span class="so-section-icon"><span class="material-symbols-rounded">photo_library</span></span><div><h5 class="mb-1">Current images</h5><p class="so-meta mb-0">Remove any image that should no longer appear in the public catalog.</p></div></div>
+                        <div class="row g-3">
+                            @foreach ($product->images as $image)
+                                <div class="col-sm-6 col-lg-4">
+                                    <div class="border rounded-3 p-2 h-100">
+                                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($image->image_path) }}" alt="{{ $image->alt_text ?: $product->product_name }}" class="img-fluid rounded-2 w-100" style="height: 150px; object-fit: cover;">
+                                        <form action="{{ route('products.images.destroy', [$product, $image]) }}" method="POST" class="mt-2">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Remove this product image?')">Remove image</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
             <div class="col-xl-4"><div class="so-side-card"><div class="d-flex gap-3 align-items-start"><div class="so-section-icon"><span class="material-symbols-rounded">info</span></div><div><h5 class="mb-2">Editing this product</h5><p class="so-meta mb-0">Changes are applied to the catalog as soon as you save.</p></div></div></div></div>
         </div>

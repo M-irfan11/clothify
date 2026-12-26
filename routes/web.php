@@ -3,6 +3,7 @@
 use App\Http\Controllers\BomItemController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\InventoryStockController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\ProductionOrderController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarehouseController;
+use App\Http\Controllers\WebsiteImageController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 
@@ -34,6 +36,22 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 // Admin এবং Editor
 Route::middleware(['auth', 'role:admin|editor'])->group(function () {
     Route::resource('warehouses', WarehouseController::class);
+    Route::resource('products', ProductsController::class);
+    Route::delete('products/{product}/images/{productImage}', [ProductsController::class, 'destroyImage'])
+        ->name('products.images.destroy');
+    Route::get('inquiries', [InquiryController::class, 'index'])->name('inquiries.index');
+    Route::get('inquiries/{inquiry}', [InquiryController::class, 'show'])->name('inquiries.show');
+    Route::patch('inquiries/{inquiry}/status', [InquiryController::class, 'updateStatus'])
+        ->name('inquiries.status.update');
+    Route::get('inquiries/{inquiry}/attachment', [InquiryController::class, 'downloadAttachment'])
+        ->name('inquiries.attachment');
+    Route::get('website-images', [WebsiteImageController::class, 'index'])->name('website-images.index');
+    Route::put('website-images/{slot}', [WebsiteImageController::class, 'update'])
+        ->where('slot', '[a-z-]+')
+        ->name('website-images.update');
+    Route::delete('website-images/{slot}', [WebsiteImageController::class, 'destroy'])
+        ->where('slot', '[a-z-]+')
+        ->name('website-images.destroy');
 });
 
 Route::middleware('auth')->group(function () {
@@ -57,7 +75,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('suppliers', SupplierController::class);
     Route::resource('customers', CustomerController::class);
     Route::resource('materials', MaterialController::class);
-    Route::resource('products', ProductsController::class);
     Route::resource('product_variants', ProductVariantsController::class);
     Route::resource('bom_items', BomItemController::class);
 

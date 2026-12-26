@@ -38,7 +38,7 @@
         <div class="row g-4">
             <div class="col-xl-8">
                 <div class="so-card">
-                    <form action="{{ route('products.store') }}" method="POST">
+                    <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="so-section-title mb-4"><span class="so-section-icon">01</span><div><h5 class="mb-1">Product information</h5><p class="so-meta mb-0">Code, name and a short description.</p></div></div>
@@ -92,6 +92,35 @@
                                     @endforeach
                                 </select>
                                 @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                        </div>
+
+                        <div class="border-top mt-4 pt-4"></div>
+                        <div class="so-section-title mb-4"><span class="so-section-icon">03</span><div><h5 class="mb-1">Public catalog</h5><p class="so-meta mb-0">Publishing is limited to active products.</p></div></div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label for="moq" class="form-label">Minimum order quantity <span class="text-danger">*</span></label>
+                                <input id="moq" name="moq" type="number" min="1" max="1000000" value="{{ old('moq', 1) }}" class="form-control @error('moq') is-invalid @enderror" required>
+                                @error('moq') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                            <div class="col-md-6 d-flex flex-column justify-content-center gap-2">
+                                <div>
+                                    <input type="hidden" name="is_published" value="0">
+                                    <input id="is_published" name="is_published" type="checkbox" value="1" class="form-check-input" @checked(old('is_published', false))>
+                                    <label for="is_published" class="form-check-label ms-1">Publish on the public website</label>
+                                </div>
+                                <div>
+                                    <input type="hidden" name="is_featured" value="0">
+                                    <input id="is_featured" name="is_featured" type="checkbox" value="1" class="form-check-input" @checked(old('is_featured', false))>
+                                    <label for="is_featured" class="form-check-label ms-1">Feature in the catalog</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="images" class="form-label">Product images</label>
+                                <input id="images" name="images[]" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple class="form-control @error('images') is-invalid @enderror @error('images.*') is-invalid @enderror">
+                                <div class="field-hint">Upload up to 8 JPEG, PNG or WebP images, maximum 5 MB each.</div>
+                                @error('images') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                @error('images.*') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
 
