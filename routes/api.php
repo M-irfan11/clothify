@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\PublicInquiryController;
 use App\Http\Controllers\Api\PublicProductController;
 use App\Http\Controllers\Api\PublicWebsiteImageController;
 use App\Http\Controllers\Api\SalesReturnController;
+use App\Http\Controllers\Api\SalesReturnItemController;
 use App\Http\Middleware\EnsureLocalFinishedGoodsRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +40,10 @@ $registerFinishedGoodsRoutes = static function (): void {
 
     Route::get('/sales-returns/options', [SalesReturnController::class, 'options']);
     Route::apiResource('sales-returns', SalesReturnController::class);
+
+    Route::get('/sales-returns-items/options', [SalesReturnItemController::class, 'options']);
+    Route::apiResource('sales-returns-items', SalesReturnItemController::class)
+        ->parameters(['sales-returns-items' => 'salesReturnItem']);
 };
 
 if (app()->isLocal()) {

@@ -8,6 +8,29 @@
 @tailwind components;
 
 @layer components {
+    .nav-section-heading {
+        margin-top: .65rem;
+    }
+
+    .nav-section-heading h6 {
+        color: #67748e;
+        font-size: .62rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        margin: 0;
+        opacity: .65;
+        padding: .45rem 1rem .3rem 1.35rem;
+        text-transform: uppercase;
+    }
+
+    .dashboard-topbar {
+        min-height: 58px;
+    }
+
+    .dashboard-topbar .btn {
+        white-space: nowrap;
+    }
+
     /* Shared CRUD visual language: every module gets the same soft hero and card rhythm. */
     .crud-page {
         background: #f8f7fb;

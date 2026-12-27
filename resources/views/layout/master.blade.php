@@ -39,6 +39,7 @@
             $isSalesActive = request()->routeIs('sales_orders.*', 'sales_order_items.*');
             $isOrdersActive = request()->routeIs('sales_orders.*');
             $isItemsActive = request()->routeIs('sales_order_items.*');
+            $isWebsiteActive = request()->routeIs('inquiries.*', 'website-images.*');
         @endphp
         <li class="nav-item">
             <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('home') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('home') }}">
@@ -46,16 +47,9 @@
               <span class="nav-link-text ms-1 {{ request()->routeIs('home') ? '!text-white' : 'group-hover:!text-white' }}">Dashboard</span>
             </a>
         </li>
-        <li class="nav-item">
-            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white"
-               href="{{ rtrim(config('services.vue_frontend.url'), '/') . '/' }}"
-               target="_blank"
-               rel="noopener noreferrer">
-              <i class="material-symbols-rounded opacity-5 group-hover:!opacity-100 group-hover:!text-white">open_in_new</i>
-              <span class="nav-link-text ms-1 group-hover:!text-white">Visit Website</span>
-            </a>
+        <li class="nav-item nav-section-heading">
+          <h6>Sales</h6>
         </li>
-
         <li class="nav-item group/sales">
           {{-- প্যারেন্ট: Sales --}}
             <a class="nav-link group group/expanded relative rounded-xl transition-all duration-200 after:!hidden before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white group-hover/sales:before:opacity-100 group-hover/sales:!bg-[#a36ec7] group-hover/sales:!text-white {{ $isSalesActive ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}"
@@ -90,57 +84,16 @@
               </ul>
           </div>
         </li>
-
-
         <li class="nav-item">
             <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('customers.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('customers.index') }}">
                 <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('customers.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">groups</i>
                 <span class="nav-link-text ms-1 {{ request()->routeIs('customers.*') ? '!text-white' : 'group-hover:!text-white' }}">Customers</span>
             </a>
         </li>
-        {{-- <li class="nav-item">
-            <a class="nav-link" href="{{ route('home') }}">Dashboard</a>
-        </li> --}}
-
-        {{-- @role('admin') --}}
-        @hasrole('admin')
-        <li class="nav-item">
-            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('users.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('users.index') }}">
-              <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('users.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">group</i>
-              <span class="nav-link-text ms-1 {{ request()->routeIs('users.*') ? '!text-white' : 'group-hover:!text-white' }}">Manage Users</span>
-            </a>
+        <li class="nav-item nav-section-heading">
+          <h6>Supply Chain</h6>
         </li>
-        @endhasrole
-        {{-- @endrole --}}
-
-        @hasanyrole(['admin', 'editor'])
-        <li class="nav-item">
-            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('warehouses.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('warehouses.index') }}">
-              <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('warehouses.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">warehouse</i>
-              <span class="nav-link-text ms-1 {{ request()->routeIs('warehouses.*') ? '!text-white' : 'group-hover:!text-white' }}">Warehouses</span>
-            </a>
-        </li>
-        @endhasanyrole
-
-        @hasanyrole(['admin', 'editor'])
-        <li class="nav-item">
-            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('inquiries.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('inquiries.index') }}">
-                <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('inquiries.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">inbox</i>
-                <span class="nav-link-text ms-1 {{ request()->routeIs('inquiries.*') ? '!text-white' : 'group-hover:!text-white' }}">Website Inquiries</span>
-            </a>
-        </li>
-        @endhasanyrole
-
-        @hasanyrole(['admin', 'editor'])
-        <li class="nav-item">
-            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('website-images.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('website-images.index') }}">
-                <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('website-images.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">photo_library</i>
-                <span class="nav-link-text ms-1 {{ request()->routeIs('website-images.*') ? '!text-white' : 'group-hover:!text-white' }}">Website Images</span>
-            </a>
-        </li>
-        @endhasanyrole
-
-        @auth
+@auth
         <li class="nav-item">
             <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('suppliers.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('suppliers.index') }}">
               <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('suppliers.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">local_shipping</i>
@@ -149,7 +102,7 @@
         </li>
         @endauth
 
-       @auth
+@auth
         <li class="nav-item">
             <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('materials.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('materials.index') }}">
               <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('materials.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">category</i>
@@ -157,6 +110,13 @@
             </a>
         </li>
         @endauth
+
+      <li class="nav-item">
+            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('bom_items.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('bom_items.index') }}">
+              <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('bom_items.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">list_alt</i>
+              <span class="nav-link-text ms-1 {{ request()->routeIs('bom_items.*') ? '!text-white' : 'group-hover:!text-white' }}">Bom Items</span>
+            </a>
+        </li>
 
         <li class="nav-item group/product">
           {{-- প্যারেন্ট: Products --}}
@@ -188,12 +148,15 @@
               </ul>
           </div>
       </li>
-      <li class="nav-item">
-            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('bom_items.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('bom_items.index') }}">
-              <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('bom_items.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">list_alt</i>
-              <span class="nav-link-text ms-1 {{ request()->routeIs('bom_items.*') ? '!text-white' : 'group-hover:!text-white' }}">Bom Items</span>
+
+@hasanyrole(['admin', 'editor'])
+        <li class="nav-item">
+            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('warehouses.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('warehouses.index') }}">
+              <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('warehouses.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">warehouse</i>
+              <span class="nav-link-text ms-1 {{ request()->routeIs('warehouses.*') ? '!text-white' : 'group-hover:!text-white' }}">Warehouses</span>
             </a>
         </li>
+        @endhasanyrole
 
         <li class="nav-item group/inventory">
           <a class="nav-link group group/expanded relative rounded-xl transition-all duration-200 after:!hidden before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white group-hover/inventory:before:opacity-100 group-hover/inventory:!bg-[#a36ec7] group-hover/inventory:!text-white {{ request()->routeIs('inventoryStocks.*', 'stock_movements.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}"
@@ -221,6 +184,23 @@
               </ul>
           </div>
         </li>
+
+
+
+
+        {{-- <li class="nav-item">
+            <a class="nav-link" href="{{ route('home') }}">Dashboard</a>
+        </li> --}}
+
+        {{-- @role('admin') --}}
+                {{-- @endrole --}}
+
+
+
+
+
+
+
         <li class="nav-item">
             <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('purchase_orders.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('purchase_orders.index') }}">
                 <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('purchase_orders.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">shopping_cart</i>
@@ -300,7 +280,51 @@
 
 
 
-        <li class="nav-item mt-3">
+
+        <li class="nav-item nav-section-heading">
+          <h6>Website</h6>
+        </li>
+        <li class="nav-item group/website">
+          <a class="nav-link group group/expanded relative rounded-xl transition-all duration-200 after:!hidden before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white group-hover/website:before:opacity-100 group-hover/website:!bg-[#a36ec7] group-hover/website:!text-white {{ $isWebsiteActive ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" data-bs-toggle="collapse" href="#websiteSubmenu" aria-controls="websiteSubmenu" aria-expanded="{{ $isWebsiteActive ? 'true' : 'false' }}">
+            <i class="material-symbols-rounded opacity-5 {{ $isWebsiteActive ? '!opacity-100 !text-white' : 'group-hover/website:!opacity-100 group-hover/website:!text-white group-focus-visible:!opacity-100' }}">language</i>
+            <span class="nav-link-text ms-1 {{ $isWebsiteActive ? '!text-white' : 'group-hover/website:!text-white group-focus-visible:!text-white' }}">Website</span>
+            <span class="material-symbols-rounded ms-auto text-base transition-transform duration-200 group-aria-expanded/expanded:rotate-90" aria-hidden="true">chevron_right</span>
+          </a>
+          <div class="collapse !visible {{ $isWebsiteActive ? 'show' : '' }}" id="websiteSubmenu">
+            <ul class="nav flex-column ms-4 mt-1 border-start border-slate-200 ps-2">
+              @hasanyrole(['admin', 'editor'])
+              <li class="nav-item group/submenu-item">
+                <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('inquiries.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('inquiries.index') }}">
+                <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('inquiries.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">inbox</i>
+                <span class="nav-link-text ms-1 {{ request()->routeIs('inquiries.*') ? '!text-white' : 'group-hover:!text-white' }}">Website Inquiries</span>
+                </a>
+              </li>
+              @endhasanyrole
+              @hasanyrole(['admin', 'editor'])
+              <li class="nav-item group/submenu-item">
+                <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('website-images.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('website-images.index') }}">
+                <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('website-images.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">photo_library</i>
+                <span class="nav-link-text ms-1 {{ request()->routeIs('website-images.*') ? '!text-white' : 'group-hover:!text-white' }}">Website Images</span>
+                </a>
+              </li>
+              @endhasanyrole
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item nav-section-heading">
+          <h6>Administration</h6>
+        </li>
+@hasrole('admin')
+        <li class="nav-item">
+            <a class="nav-link group relative rounded-xl transition-all duration-200 before:absolute before:inset-y-0 before:left-0 before:z-10 before:my-auto before:h-6 before:w-1 before:rounded-r before:bg-orange-500 before:content-[''] before:transition-opacity focus-visible:before:opacity-100 focus-visible:!bg-[#a36ec7] focus-visible:!text-white {{ request()->routeIs('users.*') ? 'before:opacity-100 !bg-[#a36ec7] !text-white shadow-md shadow-purple-200' : 'before:opacity-0 hover:before:opacity-100 !text-slate-600 hover:!bg-[#a36ec7] hover:!text-white' }}" href="{{ route('users.index') }}">
+              <i class="material-symbols-rounded opacity-5 {{ request()->routeIs('users.*') ? '!opacity-100 !text-white' : 'group-hover:!opacity-100 group-hover:!text-white' }}">group</i>
+              <span class="nav-link-text ms-1 {{ request()->routeIs('users.*') ? '!text-white' : 'group-hover:!text-white' }}">Manage Users</span>
+            </a>
+        </li>
+        @endhasrole
+
+<li class="nav-item mt-3">
           <h6 class="ps-4 ms-2 text-uppercase text-xs text-dark font-weight-bolder opacity-5">Account pages</h6>
         </li>
         @auth
@@ -332,6 +356,12 @@
 
   </aside>
   <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
+      <nav class="dashboard-topbar d-flex align-items-center justify-content-end px-3 px-md-4 py-2" aria-label="Dashboard actions">
+        <a class="btn btn-sm btn-primary d-inline-flex align-items-center gap-2 mb-0" href="{{ rtrim(config('services.vue_frontend.url'), '/') . '/' }}" target="_blank" rel="noopener noreferrer">
+          <span>Visit Website</span>
+          <i class="material-symbols-rounded" aria-hidden="true">open_in_new</i>
+        </a>
+      </nav>
       @yield('content')
   </main>
   <div class="fixed-plugin">
