@@ -39,6 +39,7 @@ class stock_movement extends Model
         'shipment' => 'Shipment',
         'qc' => 'Quality Control',
         'finished_goods_receipt' => 'Finished Goods Receipt',
+        'goods_receipt' => 'Goods Receipt',
     ];
 
     protected $table = 'stock_movements';

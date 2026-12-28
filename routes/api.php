@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\FinishedGoodsReceiptController;
+use App\Http\Controllers\Api\GoodsReceiptController;
+use App\Http\Controllers\Api\GoodsReceiptItemController;
 use App\Http\Controllers\Api\PackingCartonController;
 use App\Http\Controllers\Api\PackingCartonItemController;
 use App\Http\Controllers\Api\PublicInquiryController;
@@ -44,6 +46,12 @@ $registerFinishedGoodsRoutes = static function (): void {
     Route::get('/sales-returns-items/options', [SalesReturnItemController::class, 'options']);
     Route::apiResource('sales-returns-items', SalesReturnItemController::class)
         ->parameters(['sales-returns-items' => 'salesReturnItem']);
+
+    Route::get('goods-receipts/options', [GoodsReceiptController::class, 'options']);
+    Route::apiResource('goods-receipts', GoodsReceiptController::class);
+    Route::get('goods-receipts-items/options', [GoodsReceiptItemController::class, 'options']);
+    Route::apiResource('goods-receipts-items', GoodsReceiptItemController::class)
+        ->parameters(['goods-receipts-items' => 'goodsReceiptItem']);
 };
 
 if (app()->isLocal()) {
