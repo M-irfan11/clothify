@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\CustomerPaymentController;
 use App\Http\Controllers\Api\FinishedGoodsReceiptController;
 use App\Http\Controllers\Api\GoodsReceiptController;
 use App\Http\Controllers\Api\GoodsReceiptItemController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Api\PublicProductController;
 use App\Http\Controllers\Api\PublicWebsiteImageController;
 use App\Http\Controllers\Api\SalesReturnController;
 use App\Http\Controllers\Api\SalesReturnItemController;
+use App\Http\Controllers\Api\SupplierPaymentController;
 use App\Http\Middleware\EnsureLocalFinishedGoodsRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -52,6 +54,11 @@ $registerFinishedGoodsRoutes = static function (): void {
     Route::get('goods-receipts-items/options', [GoodsReceiptItemController::class, 'options']);
     Route::apiResource('goods-receipts-items', GoodsReceiptItemController::class)
         ->parameters(['goods-receipts-items' => 'goodsReceiptItem']);
+
+    Route::get('supplier-payments/options', [SupplierPaymentController::class, 'options']);
+    Route::apiResource('supplier-payments', SupplierPaymentController::class);
+    Route::get('customer-payments/options', [CustomerPaymentController::class, 'options']);
+    Route::apiResource('customer-payments', CustomerPaymentController::class);
 };
 
 if (app()->isLocal()) {
