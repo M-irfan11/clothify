@@ -63,4 +63,14 @@ class SalesOrder extends Model
     {
         return $this->hasMany(SaleOrderItem::class);
     }
+
+    public function customerPayments(): HasMany
+    {
+        return $this->hasMany(CustomerPayment::class);
+    }
+
+    public function paymentTransactions(): HasMany
+    {
+        return $this->hasMany(PaymentTransaction::class);
+    }
 }

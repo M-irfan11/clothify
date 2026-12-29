@@ -51,7 +51,15 @@
                     <div class="d-flex align-items-center flex-wrap gap-2"><h1 class="mb-0">{{ $order->order_no }}</h1><span class="so-badge so-status-{{ $order->status }}">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span><span class="so-badge so-pay-{{ $order->payment_status }}">{{ ucfirst($order->payment_status) }}</span></div>
                     <p class="so-meta mb-0 mt-2">Review the buyer order, pricing and payment progress.</p>
                 </div>
-                <div class="d-flex flex-wrap gap-2"><a href="{{ route('sales_orders.index') }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to orders</a><a href="{{ route('sales_orders.edit', $order) }}" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Edit order</a></div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('sales_orders.index') }}" class="btn btn-outline-dark mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">arrow_back</span>Back to orders</a>
+                    @if ((float) $order->total_amount - (float) $order->paid_amount > 0)
+                        <a href="{{ rtrim(config('services.vue_frontend.url'), '/') }}/customer-payments?sales_order_id={{ $order->id }}&open_payment_link=1" class="btn so-primary mb-0">
+                            <span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">payments</span>Receive Payment
+                        </a>
+                    @endif
+                    <a href="{{ route('sales_orders.edit', $order) }}" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Edit order</a>
+                </div>
             </div>
         </div>
 

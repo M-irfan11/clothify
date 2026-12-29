@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CustomerPayment extends Model
 {
-    public const METHODS = ['cash', 'bank', 'cheque', 'mobile'];
+    public const METHODS = ['cash', 'bank', 'cheque', 'mobile', 'online'];
 
     public const STATUSES = ['posted', 'cancelled'];
 

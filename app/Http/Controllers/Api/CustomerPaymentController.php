@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class CustomerPaymentController extends Controller
 {
@@ -21,9 +22,13 @@ class CustomerPaymentController extends Controller
             ->orderByDesc('id')
             ->get(['id', 'order_no', 'customer_id', 'total_amount', 'paid_amount', 'payment_status'])
             ->each(function (SalesOrder $salesOrder): void {
+                $postedPaid = (float) CustomerPayment::query()
+                    ->where('sales_order_id', $salesOrder->id)
+                    ->where('status', 'posted')
+                    ->sum('amount');
                 $salesOrder->setAttribute(
                     'balance_due',
-                    number_format((float) $salesOrder->total_amount - (float) $salesOrder->paid_amount, 2, '.', '')
+                    number_format(max(0, (float) $salesOrder->total_amount - $postedPaid), 2, '.', '')
                 );
             });
 
@@ -54,20 +59,29 @@ class CustomerPaymentController extends Controller
             ...$this->rules(),
         ]);
 
-        $payment = DB::transaction(function () use ($data) {
+        $payment = DB::transaction(function () use ($data, $request) {
+            $order = SalesOrder::query()->lockForUpdate()->findOrFail($data['sales_order_id']);
+            $due = $this->postedDueAmount($order);
+            if ((float) $data['amount'] > $due + 0.00001) {
+                throw ValidationException::withMessages([
+                    'amount' => 'The payment amount cannot exceed the sales order balance due.',
+                ]);
+            }
+
             $payment = CustomerPayment::create([
                 ...$data,
                 'payment_no' => Str::random(20), // সাময়িক
                 'status' => 'posted',
-                'created_by' => auth()->id(),
+                'created_by' => $request->user()?->getAuthIdentifier() ?? auth()->id(),
             ]);
 
             $payment->update([
                 'payment_no' => 'CPAY-'.str_pad($payment->id, 6, '0', STR_PAD_LEFT),
             ]);
+            $this->recalculateSalesOrder($order);
 
             return $payment;
-        });
+        }, 3);
 
         return response()->json([
             'message' => 'Payment created successfully',
@@ -84,11 +98,29 @@ class CustomerPaymentController extends Controller
 
     public function update(Request $request, CustomerPayment $customerPayment)
     {
-        if ($customerPayment->status === 'cancelled') {
-            return response()->json(['message' => 'Cancelled payment cannot be edited'], 422);
-        }
+        $data = $request->validate($this->rules());
 
-        $customerPayment->update($request->validate($this->rules()));
+        $customerPayment = DB::transaction(function () use ($customerPayment, $data): CustomerPayment {
+            $payment = CustomerPayment::query()->lockForUpdate()->findOrFail($customerPayment->id);
+            if ($payment->status === 'cancelled') {
+                throw ValidationException::withMessages([
+                    'status' => 'Cancelled payment cannot be edited.',
+                ]);
+            }
+
+            $order = SalesOrder::query()->lockForUpdate()->findOrFail($payment->sales_order_id);
+            $available = $this->postedDueAmount($order) + (float) $payment->amount;
+            if ((float) $data['amount'] > $available + 0.00001) {
+                throw ValidationException::withMessages([
+                    'amount' => 'The payment amount cannot exceed the sales order balance due.',
+                ]);
+            }
+
+            $payment->update($data);
+            $this->recalculateSalesOrder($order);
+
+            return $payment;
+        }, 3);
 
         return response()->json([
             'message' => 'Payment updated successfully',
@@ -98,11 +130,16 @@ class CustomerPaymentController extends Controller
 
     public function cancel(CustomerPayment $customerPayment)
     {
-        if ($customerPayment->status === 'cancelled') {
-            return response()->json(['message' => 'Payment is already cancelled'], 422);
-        }
+        DB::transaction(function () use ($customerPayment): void {
+            $payment = CustomerPayment::query()->lockForUpdate()->findOrFail($customerPayment->id);
+            if ($payment->status === 'cancelled') {
+                return;
+            }
 
-        $customerPayment->update(['status' => 'cancelled']);
+            $order = SalesOrder::query()->lockForUpdate()->findOrFail($payment->sales_order_id);
+            $payment->update(['status' => 'cancelled']);
+            $this->recalculateSalesOrder($order);
+        }, 3);
 
         return response()->json([
             'message' => 'Payment cancelled successfully',
@@ -119,5 +156,31 @@ class CustomerPaymentController extends Controller
             'reference_no' => ['nullable', 'string', 'max:80'],
             'remarks' => ['nullable', 'string', 'max:255'],
         ];
+    }
+
+    private function postedDueAmount(SalesOrder $order): float
+    {
+        $paid = (float) CustomerPayment::query()
+            ->where('sales_order_id', $order->id)
+            ->where('status', 'posted')
+            ->sum('amount');
+
+        return round(max(0, (float) $order->total_amount - $paid), 2);
+    }
+
+    private function recalculateSalesOrder(SalesOrder $order): void
+    {
+        $paid = (float) CustomerPayment::query()
+            ->where('sales_order_id', $order->id)
+            ->where('status', 'posted')
+            ->sum('amount');
+        $paid = round(min($paid, (float) $order->total_amount), 2);
+
+        $order->update([
+            'paid_amount' => $paid,
+            'payment_status' => $paid >= (float) $order->total_amount
+                ? 'paid'
+                : ($paid > 0 ? 'partial' : 'unpaid'),
+        ]);
     }
 }

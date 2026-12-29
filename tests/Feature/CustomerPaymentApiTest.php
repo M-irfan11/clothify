@@ -35,6 +35,19 @@ class CustomerPaymentApiTest extends TestCase
             $table->string('payment_status', 20)->default('unpaid');
             $table->string('status', 25)->default('confirmed');
         });
+        Schema::create('customer_payments', function (Blueprint $table): void {
+            $table->id();
+            $table->string('payment_no')->unique();
+            $table->foreignId('sales_order_id');
+            $table->decimal('amount', 18, 2);
+            $table->date('payment_date');
+            $table->string('method', 20);
+            $table->string('reference_no', 80)->nullable();
+            $table->string('status', 20)->default('posted');
+            $table->foreignId('created_by');
+            $table->string('remarks', 255)->nullable();
+            $table->timestamps();
+        });
 
         DB::table('users')->insert([
             'id' => 1,
@@ -67,6 +80,20 @@ class CustomerPaymentApiTest extends TestCase
                 'payment_status' => 'unpaid',
                 'status' => 'cancelled',
             ],
+        ]);
+        DB::table('customer_payments')->insert([
+            'id' => 1,
+            'payment_no' => 'CPAY-000001',
+            'sales_order_id' => 1,
+            'amount' => 350,
+            'payment_date' => '2026-12-29',
+            'method' => 'bank',
+            'reference_no' => 'INITIAL',
+            'status' => 'posted',
+            'created_by' => 1,
+            'remarks' => null,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
     }
 

@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\PublicProductController;
 use App\Http\Controllers\Api\PublicWebsiteImageController;
 use App\Http\Controllers\Api\SalesReturnController;
 use App\Http\Controllers\Api\SalesReturnItemController;
+use App\Http\Controllers\Api\SslCommerzPaymentController;
 use App\Http\Controllers\Api\SupplierPaymentController;
 use App\Http\Middleware\EnsureLocalFinishedGoodsRequest;
 use Illuminate\Http\Request;
@@ -29,6 +30,30 @@ Route::prefix('public')->name('public.')->group(function (): void {
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+Route::post('/sales-orders/{id}/payment-links', [SslCommerzPaymentController::class, 'createPaymentLink'])
+    ->middleware(['auth:sanctum', 'throttle:10,1'])
+    ->name('sales-orders.payment-links.store');
+
+Route::get('/pay/{token}', [SslCommerzPaymentController::class, 'showPublicLink'])
+    ->middleware('throttle:30,1')
+    ->name('payments.public.show');
+Route::post('/pay/{token}/initiate', [SslCommerzPaymentController::class, 'initiate'])
+    ->middleware('throttle:10,1')
+    ->name('payments.public.initiate');
+
+Route::post('/payment/success', [SslCommerzPaymentController::class, 'success'])
+    ->middleware('throttle:60,1')
+    ->name('payments.callback.success');
+Route::post('/payment/fail', [SslCommerzPaymentController::class, 'fail'])
+    ->middleware('throttle:60,1')
+    ->name('payments.callback.fail');
+Route::post('/payment/cancel', [SslCommerzPaymentController::class, 'cancel'])
+    ->middleware('throttle:60,1')
+    ->name('payments.callback.cancel');
+Route::post('/payment/ipn', [SslCommerzPaymentController::class, 'ipn'])
+    ->middleware('throttle:60,1')
+    ->name('payments.callback.ipn');
 
 $registerFinishedGoodsRoutes = static function (): void {
     Route::get('/finished-goods-receipts/options', [FinishedGoodsReceiptController::class, 'options']);
@@ -58,6 +83,7 @@ $registerFinishedGoodsRoutes = static function (): void {
     Route::get('supplier-payments/options', [SupplierPaymentController::class, 'options']);
     Route::apiResource('supplier-payments', SupplierPaymentController::class);
     Route::get('customer-payments/options', [CustomerPaymentController::class, 'options']);
+    Route::patch('customer-payments/{customerPayment}/cancel', [CustomerPaymentController::class, 'cancel']);
     Route::apiResource('customer-payments', CustomerPaymentController::class);
 };
 
