@@ -60,7 +60,7 @@
                         <div class="col-md-6"><div class="pv-field"><div class="pv-field-label mb-2">Reorder level</div><div class="pv-field-value">{{ $product_variant->reorder_level }}</div><div class="pv-meta mt-1">Minimum stock before reordering</div></div></div>
                         <div class="col-md-6"><div class="pv-field"><div class="pv-field-label mb-2">Status</div><div class="pv-field-value">{{ ucfirst($product_variant->status) }}</div></div></div>
                     </div>
-                    <div class="border-top mt-4 pt-4"><a href="{{ route('product_variants.edit', $product_variant) }}" class="btn pv-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Update variant</a></div>
+                    <div class="border-top mt-4 pt-4"><a href="{{ route('product_variants.edit', $product_variant) }}" class="btn so-primary mb-0"><span class="material-symbols-rounded align-middle me-1" style="font-size: 17px;">edit</span>Update variant</a></div>
                 </div>
             </div>
 
